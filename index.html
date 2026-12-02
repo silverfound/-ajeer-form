@@ -3,71 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تصريح أجير – تعاقد أجير</title>
+<title>نموذج أجير - تعبئة وحفظ PDF</title>
 <style>
-@page{size:A4 portrait;margin:0}
 *{box-sizing:border-box}
-body{margin:0;background:#eef0f1;color:#333;font-family:Tahoma,Arial,sans-serif}
-.toolbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;justify-content:center;align-items:center;padding:12px;background:#202b2a;color:#fff}
-.toolbar button{border:0;border-radius:7px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}
-.toolbar .print{background:#16834b;color:#fff}.toolbar .hint{font-size:12px;color:#e3e9e6}
-.page{width:210mm;min-height:297mm;margin:18px auto;background:#fff;padding:10mm 14mm 9mm;box-shadow:0 2px 18px #0002;display:flex;flex-direction:column}
-.header{width:100%;height:auto;display:block;margin:0 auto 15mm}
-.intro{font-size:10.2px;line-height:1.75;text-align:right;margin:0 4mm 6mm}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px;line-height:1.35}
-td{border:1px solid #cfd3d4;padding:5px 7px;vertical-align:middle;overflow-wrap:anywhere}
-.section td{background:#e9eeee;text-align:center;font-weight:700;padding:6px}
-.label{background:#e9eeee;width:23%;text-align:right}
-.value{width:27%;text-align:center;background:#fff}
-.edit{display:inline-block;min-width:28px;min-height:15px;outline:none;cursor:text}
-.edit:focus{background:#fff8d9;box-shadow:0 0 0 1px #d6bd62}
-.edit:empty:before{content:attr(data-placeholder);color:#aaa}
-.value .edit{width:100%}
-.wide-value{text-align:right}
-.decl-title{text-align:center;font-weight:700;font-size:13px;margin:9px 0 6px}
-.decl-lead{font-weight:700;font-size:10.5px;line-height:1.7;margin:0 0 2px}
-.declarations{font-size:9.8px;line-height:1.75;margin:0;padding:0 16px 0 0;list-style-type:disc}
-.declarations li{padding:0;margin:0 0 1px}
-.footer{margin-top:auto;text-align:center;font-size:9px;line-height:1.7;padding-top:12mm;color:#555}
-.footer a{color:inherit;text-decoration:none}
-@media(max-width:850px){.page{width:100%;min-height:unset;margin:0;padding:6mm 5mm 8mm;box-shadow:none}.toolbar{position:static;flex-wrap:wrap}.intro{font-size:9px;margin-bottom:4mm}table{font-size:8px}td{padding:4px 3px}.decl-title{font-size:11px}.decl-lead,.declarations{font-size:8.5px}.header{margin-bottom:10mm}}
-@media print{body{background:#fff}.toolbar{display:none}.page{width:210mm;height:297mm;min-height:297mm;margin:0;padding:10mm 14mm 9mm;box-shadow:none;page-break-after:avoid}.edit{outline:none!important;box-shadow:none!important;background:transparent!important}.edit:empty:before{content:""}}
+html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:Tahoma,Arial,sans-serif}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px;background:#202b2a;color:#fff}
+.toolbar button{border:0;border-radius:7px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer}
+.toolbar .save{background:#16834b;color:#fff}
+.hint{font-size:12px;color:#e3e9e6}
+.status{padding:10px;text-align:center;font-size:13px;color:#555}
+.page{position:relative;width:min(100%,210mm);aspect-ratio:595/841;margin:18px auto;background:#fff;box-shadow:0 2px 18px #0002;overflow:hidden}
+#pdfCanvas{display:block;width:100%;height:100%}
+.fields{position:absolute;inset:0;pointer-events:none}
+.field{position:absolute;display:block;margin:0;padding:0 5px;border:0;border-radius:0;outline:0;background:#fff;color:#222;font-family:Tahoma,Arial,sans-serif;font-size:clamp(8px,1.3vw,11px);line-height:1.15;text-align:center;direction:auto;pointer-events:auto;min-width:0}
+.field:focus{z-index:2;box-shadow:inset 0 0 0 1px #16834b;background:#fffef4}
+.field::placeholder{color:transparent}
+.field.wide{text-align:right}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:#555;font-size:14px}
+@media(max-width:700px){.page{margin:0 auto;box-shadow:none}.toolbar{position:static}.hint{width:100%;text-align:center}}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ html,body{width:210mm;height:297mm;background:#fff}
+ .toolbar,.status,.loading{display:none!important}
+ .page{width:210mm;height:297mm;aspect-ratio:auto;margin:0;box-shadow:none;page-break-after:avoid}
+ .field{font-size:8pt!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
 <div class="toolbar">
-<button class="print" onclick="window.print()">حفظ / طباعة PDF</button>
-<span class="hint">اضغط على أي خانة بيانات لتعديلها، ثم احفظها بصيغة PDF.</span>
+<button class="save" type="button" onclick="window.print()">حفظ / طباعة PDF</button>
+<span class="hint">اضغط داخل الخانات البيضاء واكتب البيانات، ثم اختر حفظ بصيغة PDF.</span>
 </div>
-<main class="page">
-<img class="header" src="ajeer-header.jpg" alt="شعار أجير ورمز QR">
-<p class="intro">نشعركم أنه تم التعاقد من قبلنا كجهة مقدمة للخدمة مع الجهة المستفيدة من الخدمة حسب المعلومات المبينة أدناه، ولذلك تم تسجيل معلومات العقد لتكون بحوزة العامل لإثبات عدم مخالفته لنظام العمل ولتقديمها إلى من يهمه الأمر من الجهات المختصة عند طلبها للتحقق من صحة تواجده في مكان تقديم الخدمة.</p>
-<table aria-label="بيانات تصريح أجير">
-<colgroup><col style="width:23%"><col style="width:27%"><col style="width:27%"><col style="width:23%"></colgroup>
-<tr class="section"><td colspan="4">بيانات العامل</td></tr>
-<tr><td class="label">اسم العامل</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="اكتب اسم العامل"></span></td><td class="label">المهنة</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="اكتب المهنة"></span></td></tr>
-<tr><td class="label">رقم الهوية / الإقامة</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="رقم الهوية أو الإقامة"></span></td><td class="label">الجنسية</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="اكتب الجنسية"></span></td></tr>
-<tr class="section"><td colspan="4">بيانات مقدم الخدمة</td></tr>
-<tr><td class="label">المنشأة المقدمة للخدمة</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="اسم المنشأة المقدمة للخدمة"></span></td><td class="label">رقم المنشأة في وزارة الموارد البشرية والتنمية الاجتماعية</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="رقم المنشأة"></span></td></tr>
-<tr class="section"><td colspan="4">بيانات المستفيد من الخدمة</td></tr>
-<tr><td class="label">المنشأة المستفيدة من الخدمة</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="اسم المنشأة المستفيدة"></span></td><td class="label">رقم المنشأة في وزارة الموارد البشرية والتنمية الاجتماعية</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="رقم المنشأة"></span></td></tr>
-<tr class="section"><td colspan="4">بيانات التصريح</td></tr>
-<tr><td class="label">نبذة عن التعاقد</td><td colspan="3" class="value wide-value"><span class="edit" contenteditable="true" data-placeholder="اكتب نبذة عن التعاقد"></span></td></tr>
-<tr><td class="label">تاريخ بداية التصريح</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="YYYY-MM-DD"></span></td><td class="label">تاريخ نهاية التصريح</td><td class="value"><span class="edit" contenteditable="true" data-placeholder="YYYY-MM-DD"></span></td></tr>
-<tr><td class="label">مواقع العمل</td><td colspan="3" class="value wide-value"><span class="edit" contenteditable="true" data-placeholder="اكتب مواقع العمل"></span></td></tr>
-</table>
-<div class="decl-title">إقرارات</div>
-<p class="decl-lead">أقر أنا المنشأة المقدمة للخدمة والموضحة بياناتي أعلاه وأتعهد بـ:</p>
-<ul class="declarations">
-<li>إن العامل حامل هذا التصريح يحمله له يقر ويتعهد بأن البيانات المدونة فيه صحيحة على مسؤوليته الشخصية، وأنه يعمل لدى المنشأة ولحسابها، بموجب رخصة إقامة سارية المفعول. وأتحمل أي تبعات قانونية أو غرامات تترتب على خلاف المذكور أعلاه.</li>
-<li>الالتزام والتقيد بأنظمة العمل والعمال وأي أنظمة ولوائح وقرارات أخرى ذات علاقة.</li>
-<li>أن الموقع الإلكتروني الخاص بأجير أو القائمين عليه عبارة عن وسيط إلكتروني ما بين الباحثين عن العمل وأصحاب الأعمال فقط وبدون أي التزام قانوني أو غيره على القائمين على موقع أجير.</li>
-<li>أي تعديل أو شطب في هذا التصريح يجعله لاغياً.</li>
-</ul>
-<div class="footer">
-للتحقق من صحة هذا التصريح وسريان مفعوله بإمكانك زيارة موقع أجير (<a href="https://ajeer.com.sa">https://ajeer.com.sa</a>)<br>
-* خدمة معتمدة من وزارة الموارد البشرية والتنمية الاجتماعية *
+<div class="status" id="status">جارٍ تحميل النموذج الأصلي...</div>
+<main class="page" id="page">
+<canvas id="pdfCanvas" aria-label="نموذج أجير الأصلي"></canvas>
+<div class="loading" id="loading">جارٍ تحميل ملف PDF الأصلي...</div>
+<div class="fields" aria-label="حقول البيانات القابلة للتحرير">
+<!-- بيانات العامل -->
+<input class="field" aria-label="اسم العامل" autocomplete="off" style="left:51.38%;top:26.28%;width:20.55%;height:2.15%" />
+<input class="field" aria-label="المهنة" autocomplete="off" style="left:9.55%;top:26.28%;width:20.69%;height:2.15%" />
+<input class="field" aria-label="رقم الهوية أو الإقامة" autocomplete="off" style="left:51.38%;top:28.43%;width:20.55%;height:2.25%" />
+<input class="field" aria-label="الجنسية" autocomplete="off" style="left:9.55%;top:28.43%;width:20.69%;height:2.25%" />
+<!-- مقدم الخدمة -->
+<input class="field" aria-label="المنشأة المقدمة للخدمة" autocomplete="off" style="left:51.38%;top:33.74%;width:20.55%;height:3.37%" />
+<input class="field" aria-label="رقم منشأة مقدم الخدمة" autocomplete="off" style="left:9.55%;top:33.74%;width:20.69%;height:3.37%" />
+<!-- المستفيد من الخدمة -->
+<input class="field" aria-label="المنشأة المستفيدة من الخدمة" autocomplete="off" style="left:51.38%;top:40.29%;width:20.55%;height:3.17%" />
+<input class="field" aria-label="رقم منشأة المستفيد" autocomplete="off" style="left:9.55%;top:40.29%;width:20.69%;height:3.17%" />
+<!-- بيانات التصريح -->
+<input class="field wide" aria-label="نبذة عن التعاقد" autocomplete="off" style="left:9.55%;top:46.73%;width:61.80%;height:2.25%" />
+<input class="field" aria-label="تاريخ بداية التصريح" autocomplete="off" style="left:51.38%;top:48.98%;width:20.55%;height:2.15%" />
+<input class="field" aria-label="تاريخ نهاية التصريح" autocomplete="off" style="left:9.55%;top:48.98%;width:20.69%;height:2.15%" />
+<input class="field wide" aria-label="مواقع العمل" autocomplete="off" style="left:9.55%;top:51.12%;width:61.80%;height:2.25%" />
 </div>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(async function(){
+ const status=document.getElementById('status');
+ const loading=document.getElementById('loading');
+ const canvas=document.getElementById('pdfCanvas');
+ try{
+  if(!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة عرض PDF');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({url:'./original-ajeer-form.pdf'}).promise;
+  const page=await pdf.getPage(1);
+  const viewport=page.getViewport({scale:2.2});
+  const context=canvas.getContext('2d',{alpha:false});
+  canvas.width=Math.ceil(viewport.width);
+  canvas.height=Math.ceil(viewport.height);
+  await page.render({canvasContext:context,viewport}).promise;
+  loading.remove();
+  status.textContent='تم تحميل النموذج الأصلي. الخانات البيضاء فقط قابلة للتعديل.';
+ }catch(error){
+  loading.textContent='تعذر تحميل ملف PDF الأصلي. تأكد من وجود original-ajeer-form.pdf بجانب index.html.';
+  status.textContent='لم يتم تحميل النموذج';
+  console.error(error);
+ }
+})();
+</script>
 </body>
 </html>
