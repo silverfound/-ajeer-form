@@ -139,6 +139,25 @@ async function loadOriginalPdf(){
     canvas.width=Math.ceil(viewport.width);
     canvas.height=Math.ceil(viewport.height);
     await page.render({canvasContext:context,viewport}).promise;
+
+    // Mask the pre-filled values printed inside the original PDF canvas.
+    // The editable HTML inputs are drawn above these clean white areas.
+    const pageElement=document.getElementById('page');
+    const pageRect=pageElement.getBoundingClientRect();
+    const scaleX=canvas.width/pageRect.width;
+    const scaleY=canvas.height/pageRect.height;
+    context.save();
+    context.fillStyle='#fff';
+    document.querySelectorAll('.fields .field').forEach(field=>{
+      const rect=field.getBoundingClientRect();
+      const x=Math.floor((rect.left-pageRect.left)*scaleX);
+      const y=Math.floor((rect.top-pageRect.top)*scaleY);
+      const width=Math.ceil(rect.width*scaleX);
+      const height=Math.ceil(rect.height*scaleY);
+      context.fillRect(x,y,width,height);
+    });
+    context.restore();
+
     loading.remove();
     status.textContent='تم تحميل النموذج الأصلي. الخانات البيضاء فقط قابلة للتعديل.';
   }catch(error){
