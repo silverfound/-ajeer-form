@@ -17,6 +17,7 @@ html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:
 .fields{position:absolute;inset:0;pointer-events:none}
 .field{position:absolute;display:block;margin:0;padding:0 5px;border:0;border-radius:0;outline:0;background:#fff;color:#222;font-family:Tahoma,Arial,sans-serif;font-size:clamp(8px,1.3vw,11px);line-height:1.15;text-align:center;direction:auto;pointer-events:auto;min-width:0}
 .field:focus{z-index:2;box-shadow:inset 0 0 0 1px #16834b;background:#fffef4}
+.field.paired{border-bottom:1px solid #555}
 .field.wide{text-align:right}
 .loading{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:#555;font-size:14px;text-align:center;padding:20px}
 @media(max-width:700px){.page{margin:0 auto;box-shadow:none}.toolbar{position:static}.hint{width:100%;text-align:center}}
@@ -40,20 +41,20 @@ html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:
 <div class="loading" id="loading">جارٍ تحميل ملف PDF الأصلي...</div>
 <div class="fields" aria-label="حقول البيانات القابلة للتحرير">
 <!-- بيانات العامل -->
-<input class="field" aria-label="اسم العامل" autocomplete="off" style="left:51.38%;top:26.28%;width:20.55%;height:2.15%">
-<input class="field" aria-label="المهنة" autocomplete="off" style="left:9.55%;top:26.28%;width:20.69%;height:2.15%">
-<input class="field" aria-label="رقم الهوية أو الإقامة" autocomplete="off" style="left:51.38%;top:28.43%;width:20.55%;height:2.25%">
-<input class="field" aria-label="الجنسية" autocomplete="off" style="left:9.55%;top:28.43%;width:20.69%;height:2.25%">
+<input class="field paired" aria-label="اسم العامل" autocomplete="off" style="left:51.38%;top:26.28%;width:20.55%;height:2.15%">
+<input class="field paired" aria-label="المهنة" autocomplete="off" style="left:9.55%;top:26.28%;width:20.69%;height:2.15%">
+<input class="field paired" aria-label="رقم الهوية أو الإقامة" autocomplete="off" style="left:51.38%;top:28.43%;width:20.55%;height:2.25%">
+<input class="field paired" aria-label="الجنسية" autocomplete="off" style="left:9.55%;top:28.43%;width:20.69%;height:2.25%">
 <!-- مقدم الخدمة -->
-<input class="field" aria-label="المنشأة المقدمة للخدمة" autocomplete="off" style="left:51.38%;top:33.74%;width:20.55%;height:3.37%">
-<input class="field" aria-label="رقم منشأة مقدم الخدمة" autocomplete="off" style="left:9.55%;top:33.74%;width:20.69%;height:3.37%">
+<input class="field paired" aria-label="المنشأة المقدمة للخدمة" autocomplete="off" style="left:51.38%;top:33.74%;width:20.55%;height:3.37%">
+<input class="field paired" aria-label="رقم منشأة مقدم الخدمة" autocomplete="off" style="left:9.55%;top:33.74%;width:20.69%;height:3.37%">
 <!-- المستفيد من الخدمة -->
-<input class="field" aria-label="المنشأة المستفيدة من الخدمة" autocomplete="off" style="left:51.38%;top:40.29%;width:20.55%;height:3.17%">
-<input class="field" aria-label="رقم منشأة المستفيد" autocomplete="off" style="left:9.55%;top:40.29%;width:20.69%;height:3.17%">
+<input class="field paired" aria-label="المنشأة المستفيدة من الخدمة" autocomplete="off" style="left:51.38%;top:40.29%;width:20.55%;height:3.17%">
+<input class="field paired" aria-label="رقم منشأة المستفيد" autocomplete="off" style="left:9.55%;top:40.29%;width:20.69%;height:3.17%">
 <!-- بيانات التصريح -->
 <input class="field wide" aria-label="نوع التعاقد" autocomplete="off" style="left:9.55%;top:46.73%;width:61.80%;height:2.25%">
-<input class="field" aria-label="تاريخ بداية التصريح" autocomplete="off" style="left:51.38%;top:48.98%;width:20.55%;height:2.15%">
-<input class="field" aria-label="تاريخ نهاية التصريح" autocomplete="off" style="left:9.55%;top:48.98%;width:20.69%;height:2.15%">
+<input class="field paired" aria-label="تاريخ بداية التصريح" autocomplete="off" style="left:51.38%;top:48.98%;width:20.55%;height:2.15%">
+<input class="field paired" aria-label="تاريخ نهاية التصريح" autocomplete="off" style="left:9.55%;top:48.98%;width:20.69%;height:2.15%">
 <input class="field wide" aria-label="موقع العمل" autocomplete="off" style="left:9.55%;top:51.12%;width:61.80%;height:2.25%">
 </div>
 </main>
