@@ -23,9 +23,9 @@ html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:
 @media(max-width:600px){.guide{width:calc(100% - 16px);padding:15px}.guide-list{grid-template-columns:1fr}}
 .page{position:relative;width:min(100%,210mm);aspect-ratio:595/841;margin:18px auto;background:#fff;box-shadow:0 2px 18px #0002;overflow:hidden}
 #pdfCanvas{display:block;width:100%;height:100%}
-.header-image{position:absolute;z-index:2;top:1.2%;left:5%;width:90%;height:13.5%;object-fit:contain;background:#fff;display:block}
+.header-image{position:absolute;z-index:2;top:1.2%;left:0;width:100%;height:13.5%;object-fit:fill;background:#fff;display:block}
 .fields{position:absolute;z-index:3;inset:0;pointer-events:none}
-.field{position:absolute;display:block;margin:0;padding:0 5px;border:0;border-radius:0;outline:0;background:linear-gradient(to bottom,#fff 0 calc(100% - 2px),transparent calc(100% - 2px) 100%);color:#222;font-family:Tahoma,Arial,sans-serif;font-size:clamp(8px,1.3vw,11px);line-height:1.15;text-align:center;direction:auto;pointer-events:auto;min-width:0}
+.field{position:absolute;display:block;margin:0;padding:0 5px;border:0;border-radius:0;outline:0;background:#fff;border-bottom:1px solid #b9b9b9;color:#222;font-family:Tahoma,Arial,sans-serif;font-size:clamp(8px,1.3vw,11px);line-height:1.15;text-align:center;direction:auto;pointer-events:auto;min-width:0}
 .field:focus{z-index:2;box-shadow:inset 0 0 0 1px #16834b;background:linear-gradient(to bottom,#fffef4 0 calc(100% - 2px),transparent calc(100% - 2px) 100%)}
 .field.wide{text-align:right}
 .loading{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:#fff;color:#555;font-size:14px;text-align:center;padding:20px}
