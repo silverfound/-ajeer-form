@@ -58,14 +58,32 @@ html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:
 <input class="field wide" aria-label="مواقع العمل" autocomplete="off" style="left:9.55%;top:51.12%;width:61.80%;height:2.25%" />
 </div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
+function loadPdfJs(){
+ return new Promise((resolve,reject)=>{
+  if(window.pdfjsLib){resolve();return;}
+  const sources=[
+   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'
+  ];
+  let index=0;
+  function attempt(){
+   if(index>=sources.length){reject(new Error('PDF.js library could not be loaded from either CDN. Please connect to the internet and retry.'));return;}
+   const script=document.createElement('script');
+   script.src=sources[index++];
+   script.onload=()=>window.pdfjsLib?resolve():attempt();
+   script.onerror=attempt;
+   document.head.appendChild(script);
+  }
+  attempt();
+ });
+}
 (async function(){
  const status=document.getElementById('status');
  const loading=document.getElementById('loading');
  const canvas=document.getElementById('pdfCanvas');
  try{
-  if(!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة عرض PDF');
+  await loadPdfJs();
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   const pdfBytes=Uint8Array.from(atob(`JVBERi0xLjQNMSAwIG9iag08PA0vVHlwZSAvQ2F0YWxvZw0vUGFnZXMgMiAw
 IFIgDS9NZXRhZGF0YSAzIDAgUiANPj4NZW5kb2JqDTQgMCBvYmoNPDwNL0Ny
@@ -16439,8 +16457,8 @@ ICAgICA3MzU2OTUNJSVFT0YN
   loading.remove();
   status.textContent='تم تحميل النموذج الأصلي. الخانات البيضاء فقط قابلة للتعديل.';
  }catch(error){
-  loading.textContent='تعذر تحميل النموذج. تأكد من اتصال الإنترنت ثم أعد فتح ملف HTML.';
-  status.textContent='لم يتم تحميل النموذج';
+  loading.textContent='فشل تحميل النموذج: '+(error && error.message ? error.message : String(error));
+  status.textContent='لم يتم تحميل النموذج — راجع رسالة الخطأ أعلاه';
   console.error(error);
  }
 })();
