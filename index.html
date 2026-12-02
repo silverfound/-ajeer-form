@@ -67,7 +67,7 @@ html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:
  try{
   if(!window.pdfjsLib) throw new Error('تعذر تحميل مكتبة عرض PDF');
   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  const pdfBytes=Uint8Array.from(atob('JVBERi0xLjQNMSAwIG9iag08PA0vVHlwZSAvQ2F0YWxvZw0vUGFnZXMgMiAw
+  const pdfBytes=Uint8Array.from(atob(`JVBERi0xLjQNMSAwIG9iag08PA0vVHlwZSAvQ2F0YWxvZw0vUGFnZXMgMiAw
 IFIgDS9NZXRhZGF0YSAzIDAgUiANPj4NZW5kb2JqDTQgMCBvYmoNPDwNL0Ny
 ZWF0b3IgKEFkb2JlIFBob3Rvc2hvcCBDUykNL0NyZWF0aW9uRGF0ZSAoRDoy
 MDI2MTEyODExMDUxNy0wOCcwMCcpDS9Nb2REYXRlIChEOjIwMjYxMTI4MTEw
@@ -16428,7 +16428,7 @@ dHJhaWxlcg08PA0vU2l6ZSAxOA0vUm9vdCAxIDAgUg0vSW5mbyA0IDAgUg0v
 SUQgWzw4ODI3MkU1N0I1MEQ1ODI3MEY3QjYwMzkwMUQzODBDRg0+DTwyQjM2
 OUY4QzI1MEVBODhFNjcyREU2NTQ4QUJDNzlGOQ0+XQ0+Pg1zdGFydHhyZWYN
 ICAgICA3MzU2OTUNJSVFT0YN
-'),c=>c.charCodeAt(0));
+`.replace(/\s/g,'')),c=>c.charCodeAt(0));
   const pdf=await pdfjsLib.getDocument({data:pdfBytes}).promise;
   const page=await pdf.getPage(1);
   const viewport=page.getViewport({scale:2.2});
