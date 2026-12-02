@@ -12,6 +12,15 @@ html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:
 .toolbar button:disabled{opacity:.6}
 .hint{font-size:12px;color:#e3e9e6}
 .status{padding:10px;text-align:center;font-size:13px;color:#555}
+.guide{display:none;width:min(100% - 24px,900px);margin:14px auto;padding:18px 22px;background:#fff;border:1px solid #d8dfdc;border-radius:10px;box-shadow:0 2px 12px #0001;direction:ltr;text-align:left;color:#26312e}
+.guide.open{display:block}
+.guide h2{margin:0 0 8px;font-size:20px;color:#176b43}
+.guide p{margin:0 0 14px;font-size:13px;color:#59635f}
+.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0;padding-left:22px}
+.guide-list li{padding:3px 0;font-size:14px;line-height:1.45}
+.guide-list strong{display:block;color:#1f302a}
+.guide-list span{color:#5d6863;font-size:13px}
+@media(max-width:600px){.guide{width:calc(100% - 16px);padding:15px}.guide-list{grid-template-columns:1fr}}
 .page{position:relative;width:min(100%,210mm);aspect-ratio:595/841;margin:18px auto;background:#fff;box-shadow:0 2px 18px #0002;overflow:hidden}
 #pdfCanvas{display:block;width:100%;height:100%}
 .fields{position:absolute;inset:0;pointer-events:none}
@@ -33,9 +42,28 @@ html,body{margin:0;min-height:100%;background:#eef0f1;color:#26312e;font-family:
 <body>
 <div class="toolbar">
 <button id="saveBtn" type="button">حفظ / طباعة PDF</button>
+<button id="guideBtn" type="button" style="background:#356b91">English Guide</button>
 <span class="hint">اضغط داخل الخانات البيضاء واكتب البيانات، ثم اختر حفظ بصيغة PDF.</span>
 </div>
 <div class="status" id="status">جارٍ تحميل النموذج الأصلي...</div>
+<section class="guide" id="englishGuide" aria-label="English guide">
+  <h2>English Guide — Ajeer Form</h2>
+  <p>This guide is only for understanding the fields. The original PDF form is unchanged, and this guide will not appear when you print or save the form as PDF.</p>
+  <ol class="guide-list">
+    <li><strong>Worker Name</strong><span>Enter the worker’s full name as shown on the Iqama.</span></li>
+    <li><strong>Profession / Job Title</strong><span>Enter the worker’s occupation as written on the Iqama.</span></li>
+    <li><strong>Iqama / ID Number</strong><span>Enter the worker’s Iqama or identification number.</span></li>
+    <li><strong>Nationality</strong><span>Enter the worker’s nationality.</span></li>
+    <li><strong>Service Provider Establishment</strong><span>Enter the name of the establishment providing the service / worker.</span></li>
+    <li><strong>Service Provider Establishment Number</strong><span>Enter the establishment number of the service provider.</span></li>
+    <li><strong>Beneficiary Establishment</strong><span>Enter the name of the establishment receiving the service / worker.</span></li>
+    <li><strong>Beneficiary Establishment Number</strong><span>Enter the establishment number of the beneficiary.</span></li>
+    <li><strong>Contract Type</strong><span>Enter or select the type of service / work agreement.</span></li>
+    <li><strong>Permit Start Date</strong><span>Enter the date when the Ajeer permit starts.</span></li>
+    <li><strong>Permit End Date</strong><span>Enter the date when the Ajeer permit expires.</span></li>
+    <li><strong>Work Location</strong><span>Enter the location where the work will be performed.</span></li>
+  </ol>
+</section>
 <main class="page" id="page">
 <canvas id="pdfCanvas" aria-label="نموذج أجير الأصلي"></canvas>
 <div class="loading" id="loading">جارٍ تحميل ملف PDF الأصلي...</div>
