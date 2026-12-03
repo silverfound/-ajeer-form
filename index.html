@@ -566,10 +566,16 @@ body.authed #loginPanel{display:none}
         if (error.status === 429) {
           throw new Error('Too many login attempts. Please wait a few minutes and try again.');
         }
-        if (!navigator.onLine || error.name === 'TypeError') {
-          throw new Error('Connection problem. Please check your internet and try again.');
+        if (!navigator.onLine || error.name === 'TypeError' || error.name === 'AuthRetryableFetchError') {
+          console.error('Ajeer auth network diagnostic:', { name: error.name, status: error.status, code: error.code, message: error.message });
+          throw new Error('Supabase se connection nahi ho pa raha. Chrome mein internet/VPN check karke dobara try karein. (' + (error.name || 'NetworkError') + ')');
         }
-        throw new Error('Login service is temporarily unavailable. Please try again shortly.');
+        if (typeof error.status === 'number' && error.status >= 500) {
+          console.error('Ajeer auth server diagnostic:', { name: error.name, status: error.status, code: error.code, message: error.message });
+          throw new Error('Supabase login server ne error diya (HTTP ' + error.status + '). Kuch dair baad dobara try karein.');
+        }
+        console.error('Ajeer auth diagnostic:', { name: error.name, status: error.status, code: error.code, message: error.message });
+        throw new Error('Login failed (' + (error.name || 'AuthError') + (error.status ? ', HTTP ' + error.status : '') + (error.code ? ', ' + error.code : '') + ').');
       }
       await checkAdmin(data.user);
     } catch (error) {
