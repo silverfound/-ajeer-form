@@ -558,7 +558,19 @@ body.authed #loginPanel{display:none}
         email: document.getElementById('adminEmail').value.trim(),
         password: document.getElementById('adminPassword').value
       });
-      if (error) throw new Error('Username or password is incorrect.');
+      if (error) {
+        console.error('Ajeer admin login error:', error);
+        if (error.status === 400 || error.code === 'invalid_credentials') {
+          throw new Error('Email or password is incorrect. Please check and try again.');
+        }
+        if (error.status === 429) {
+          throw new Error('Too many login attempts. Please wait a few minutes and try again.');
+        }
+        if (!navigator.onLine || error.name === 'TypeError') {
+          throw new Error('Connection problem. Please check your internet and try again.');
+        }
+        throw new Error('Login service is temporarily unavailable. Please try again shortly.');
+      }
       await checkAdmin(data.user);
     } catch (error) {
       loginError.textContent = error.message || 'Unable to sign in. Please try again.';
