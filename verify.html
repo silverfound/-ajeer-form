@@ -56,7 +56,7 @@
 <div class="footer">للتحقق من صحة هذا التصريح وسريان مفعوله بإمكانك زيارة موقع أجير (https://ajeer.com.sa)<br>* خدمة معتمدة من وزارة الموارد البشرية والتنمية الاجتماعية *</div>
 </main>
 <script>
-const db=window.supabase.createClient('https://ewyfxrvyrgbejbvgghhn.supabase.co','sb_publishable_GdGHEtifRl88cS-HzKLrSw_TW88rmLF');
+const db=window.supabase.createClient('https://ewyfxrvyrgbejbvgghhn.supabase.co','sb_publishable_GDgHEtifRl88cS-HzKLrSw_TW88rmLF');
 (async()=>{const id=new URLSearchParams(location.search).get('id');const status=document.getElementById('status');if(!id){status.className='error';status.textContent='رابط التحقق غير صحيح';return;}
 const {data,error}=await db.rpc('verify_ajeer_permit',{p_public_id:id});
 if(error||!data||!data.length){status.className='error';status.textContent='لم يتم العثور على بيانات هذا التصريح';return;}
