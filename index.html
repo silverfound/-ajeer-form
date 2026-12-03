@@ -58,6 +58,34 @@ body {
   padding: 0;
   display: block;
   line-height: 0;
+  position: relative;
+}
+
+.header-qr-overlay {
+  display: none;
+  position: absolute;
+  left: 2.2%;
+  top: 6%;
+  width: 11.2%;
+  height: 86%;
+  background: #ffffff;
+  z-index: 2;
+}
+
+.header-qr-overlay #headerQrCode {
+  position: absolute;
+  left: 12%;
+  top: 7%;
+  width: 76%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+}
+
+.header-qr-overlay #headerQrCode canvas,
+.header-qr-overlay #headerQrCode img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .header-image-container img {
@@ -269,6 +297,13 @@ button {
     padding: 0 !important;
   }
 
+  .header-qr-overlay {
+    display: block !important;
+    position: absolute !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .header-image-container img {
     width: 100% !important;
     max-width: 100% !important;
@@ -408,6 +443,9 @@ body.authed #loginPanel{display:none}
   <!-- HEADER IMAGE SECTION -->
   <div class="header-image-container">
     <img src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt="Ajeer Header" id="ajeerHeaderImg" crossorigin="anonymous">
+    <div class="header-qr-overlay" id="headerQrOverlay" aria-label="Permit verification QR">
+      <div id="headerQrCode"></div>
+    </div>
   </div>
 
   <!-- INTRO -->
@@ -630,6 +668,8 @@ body.authed #loginPanel{display:none}
     document.body.classList.remove('authed');
     document.getElementById('adminBar').style.display = 'none';
     document.getElementById('qrPanel').style.display = 'none';
+    document.getElementById('headerQrOverlay').style.display = 'none';
+    document.getElementById('headerQrCode').innerHTML = '';
   });
 
   db.auth.getSession().then(async ({ data }) => {
@@ -662,18 +702,18 @@ body.authed #loginPanel{display:none}
       if (error) throw error;
       const verifyUrl = new URL('verify.html', window.location.href);
       verifyUrl.searchParams.set('id', data.public_id);
-      document.getElementById('qrCode').innerHTML = '';
-      new QRCode(document.getElementById('qrCode'), {
+      const headerQr = document.getElementById('headerQrCode');
+      headerQr.innerHTML = '';
+      new QRCode(headerQr, {
         text: verifyUrl.toString(), width: 190, height: 190,
         colorDark: '#1f2933', colorLight: '#ffffff',
         correctLevel: QRCode.CorrectLevel.H
       });
+      document.getElementById('headerQrOverlay').style.display = 'block';
       const link = document.getElementById('qrLink');
       link.href = verifyUrl.toString();
       link.textContent = verifyUrl.toString();
-      message.textContent = 'تم حفظ التصريح وإنشاء رمز QR بنجاح';
-      document.getElementById('qrPanel').style.display = 'block';
-      document.getElementById('qrPanel').scrollIntoView({behavior:'smooth',block:'center'});
+      message.textContent = 'تم حفظ التصريح واستبدال رمز QR في رأس النموذج بنجاح';
     } catch (error) {
       console.error(error);
       alert('تعذر حفظ التصريح. تحقق من الاتصال والصلاحيات ثم حاول مرة أخرى.');
