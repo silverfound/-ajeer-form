@@ -229,11 +229,28 @@ button {
 
   html, body {
     width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
     background: #ffffff !important;
     padding: 0 !important;
     margin: 0 !important;
     display: block !important;
+    visibility: visible !important;
     font-family: 'Noto Sans Arabic', 'Cairo', Tahoma, Arial, sans-serif !important;
+  }
+
+  body.authed #ajeer-doc,
+  body.authed #ajeer-doc * {
+    display: revert !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  body.authed #ajeer-doc {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
   }
 
   .document {
@@ -300,6 +317,12 @@ button {
   }
 
   .table-input {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    -webkit-text-fill-color: #555b62 !important;
     font-size: 12px !important;
     font-weight: 500 !important;
     color: #555b62 !important;
@@ -476,7 +499,7 @@ body.authed #loginPanel{display:none}
 <!-- ACTIONS -->
 <div class="actions">
   <button class="btn-download" id="downloadBtn">⬇ Download PDF</button>
-  <button class="btn-print" onclick="window.print()">🖨 Print</button>
+  <button class="btn-print" id="printBtn" type="button">🖨 Print</button>
   <button id="savePermitBtn" type="button">حفظ التصريح وإنشاء QR</button>
 </div>
 <section id="qrPanel">
@@ -487,6 +510,22 @@ body.authed #loginPanel{display:none}
 </section>
 
 <script>
+  document.getElementById('printBtn').addEventListener('click', async () => {
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const header = document.getElementById('ajeerHeaderImg');
+      if (header && !header.complete) {
+        await new Promise(resolve => {
+          header.addEventListener('load', resolve, { once: true });
+          header.addEventListener('error', resolve, { once: true });
+        });
+      }
+    } catch (error) {
+      console.warn('Print preparation warning:', error);
+    }
+    window.print();
+  });
+
   document.getElementById('downloadBtn').addEventListener('click', async () => {
     const button = document.getElementById('downloadBtn');
     const element = document.getElementById('ajeer-doc');
