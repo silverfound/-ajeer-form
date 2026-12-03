@@ -1,18 +1,67 @@
-<!doctype html>
-<html lang="en" dir="ltr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Permit Verification</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#f3f4f5;color:#333;font-family:Arial,sans-serif}.wrap{max-width:794px;margin:28px auto;padding:16px}.paper{background:white;padding:22px 26px;border:1px solid #ddd}.head{width:100%;display:block;margin-bottom:16px}h2{text-align:center;font-size:21px;margin:8px 0 18px}h3{font-size:15px;background:#eb8228;color:white;padding:7px 10px;margin:14px 0 0}table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #d6d6d6;padding:8px;width:50%}.v{color:#555b62;font-weight:500}.status{margin:0 0 14px;text-align:center;font-weight:700;color:#287b53}.expired{color:#b42318}.msg{text-align:center;color:#777;padding:30px}.foot{text-align:center;color:#777;font-size:12px;margin-top:24px}@media(max-width:600px){.wrap{padding:8px}.paper{padding:12px}table{font-size:12px}td{padding:6px}}</style></head>
-<body><main class="wrap"><article class="paper"><img class="head" src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt=""><h2>Permit Verification Details</h2><div id="result" class="msg">Verifying permit details...</div><div class="foot">Ajeer Permit</div></article></main>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحقق من تصريح أجير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--text-color:#26292e;--muted-color:#3d424a;--border-color:#d7e0e5;--header-bg:#edf2f4;--label-bg:#edf2f4}
+*{box-sizing:border-box}body{margin:0;padding:8px;background:#e9ecef;color:var(--text-color);font-family:'Noto Sans Arabic','Cairo',Tahoma,Arial,sans-serif}
+.document{background:#fff;width:100%;max-width:794px;margin:0 auto;padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.08);border-radius:4px}
+.header-image-container{width:88%;margin:0 auto 12px;line-height:0}.header-image-container img{width:100%;height:auto;display:block}
+.intro-text{width:88%;margin:0 auto 14px;font-size:12.5px;line-height:1.55;text-align:right}
+.data-table{width:88%;margin:0 auto 16px;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+.data-table th,.data-table td{border:1px solid var(--border-color);padding:4px 7px;text-align:right;vertical-align:middle;overflow-wrap:anywhere}
+.data-table th{background:var(--header-bg);text-align:center;font-weight:700;font-size:12px;line-height:1.3}
+.data-table td.label-cell{color:var(--muted-color);font-weight:600;background:var(--label-bg);width:24%;line-height:1.25}
+.value{font-size:11.5px;font-weight:500;color:#555b62;line-height:1.35;white-space:pre-wrap}
+.declarations-title{width:88%;margin:14px auto 8px;font-size:14.5px;font-weight:700;text-align:center}
+.declarations-text{width:88%;margin:0 auto 6px;font-size:12.5px;line-height:1.55}
+.declarations-list{width:88%;margin:0 auto;padding-right:18px;font-size:11.5px;line-height:1.6}
+.declarations-list li{margin-bottom:4px}
+.footer{width:88%;margin:114.6px auto 0;padding-top:8px;text-align:center;font-size:11px;color:var(--muted-color);line-height:1.55}
+.status{width:88%;margin:0 auto 10px;padding:8px;text-align:center;font-weight:700;border-radius:4px;background:#edf7f0;color:#287b53}
+.status.expired{background:#fff0ef;color:#b42318}
+.error{width:88%;margin:25px auto;text-align:center;color:#b42318;font-weight:600}
+@media(min-width:600px){.document{padding:22px 28px}}
+@media(max-width:600px){.document{padding:12px 8px}.data-table{font-size:10px}.data-table th{font-size:10.5px}.data-table th,.data-table td{padding:4px}.value{font-size:10px}.intro-text,.declarations-text{font-size:11px}.declarations-list{font-size:10px}}
+</style></head>
+<body><main class="document" id="ajeer-doc">
+<div class="header-image-container"><img src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt="Ajeer Header"></div>
+<div class="intro-text">نشكر لكم أنه تم التعاقد من قبلنا كجهة مقدمة للخدمة مع الجهة المستفيدة من الخدمة حسب المعلومات المبينة أدناه، وذلك تم تسجيل معلومات العقد لتكون بحوزة العامل لإثبات عدم مخالفته لنظام العمل ولتقديمها إلى من يهمه الأمر من الجهات المختصة عند طلبها للتحقق من صحة تواجده في مكان تقديم الخدمة</div>
+<div id="status" class="status">جارٍ التحقق من التصريح...</div>
+<table class="data-table">
+<tr><th colspan="4">بيانات العامل</th></tr>
+<tr><td class="label-cell">اسم العامل</td><td><div class="value" id="employee_name">-</div></td><td class="label-cell">المهنة</td><td><div class="value">-</div></td></tr>
+<tr><td class="label-cell">رقم الهوية / الإقامة</td><td><div class="value">-</div></td><td class="label-cell">الجنسية</td><td><div class="value">-</div></td></tr>
+<tr><th colspan="4">بيانات مقدم الخدمة</th></tr>
+<tr><td class="label-cell">المنشأة المقدمة للخدمة</td><td><div class="value" id="recruitment_company_name">-</div></td><td class="label-cell">رقم المنشأة في وزارة الموارد البشرية والتنمية الاجتماعية</td><td><div class="value" id="recruitment_company_number">-</div></td></tr>
+<tr><th colspan="4">بيانات المستفيد من الخدمة</th></tr>
+<tr><td class="label-cell">المنشأة المستفيدة من الخدمة</td><td><div class="value" id="beneficiary_establishment_name">-</div></td><td class="label-cell">رقم المنشأة في وزارة الموارد البشرية والتنمية الاجتماعية</td><td><div class="value" id="beneficiary_establishment_number">-</div></td></tr>
+<tr><th colspan="4">بيانات التصريح</th></tr>
+<tr><td class="label-cell">نبذة عن التعاقد</td><td colspan="3"><div class="value">-</div></td></tr>
+<tr><td class="label-cell">تاريخ بداية التصريح</td><td><div class="value" id="declaration_start_date">-</div></td><td class="label-cell">تاريخ نهاية التصريح</td><td><div class="value" id="permit_expiry_date">-</div></td></tr>
+<tr><td class="label-cell">مواقع العمل</td><td colspan="3"><div class="value">-</div></td></tr>
+</table>
+<div class="declarations-title">إقرارات</div>
+<div class="declarations-text">أقر أنا المنشأة المقدمة للخدمة والموضحة بياناتي أعلاه وأتعهد بـ:</div>
+<ul class="declarations-list">
+<li>إن العامل حاصل هذا التصريح بحمله له يقر ويتعهد بأن البيانات المدونة فيه صحيحة على مسؤوليته الشخصية، وأنه يعمل لدى المنشأة ولحسابها، بموجب رخصة إقامة سارية المفعول، وأتحمل أي تبعات قانونية أو غرامات تترتب على خلاف المذكور أعلاه.</li>
+<li>الالتزام والتقيد بأنظمة العمل والعمال وأي أنظمة ولوائح وقرارات أخرى ذات علاقة.</li>
+<li>أن الموقع الإلكتروني الخاص بأجير أو القائمين عليه عبارة عن وسيط إلكتروني ما بين الباحثين عن العمل وأصحاب الأعمال فقط وبدون أي التزام قانوني أو غيره على القائمين على موقع أجير.</li>
+<li>أي تعديل أو كشط في هذا التصريح يجعله لاغياً.</li>
+</ul>
+<div class="footer">للتحقق من صحة هذا التصريح وسريان مفعوله بإمكانك زيارة موقع أجير (https://ajeer.com.sa)<br>* خدمة معتمدة من وزارة الموارد البشرية والتنمية الاجتماعية *</div>
+</main>
 <script>
-const db=window.supabase.createClient('https://ewyfxrvyrgbejbvgghhn.supabase.co','sb_publishable_GDgHEtifRl88cS-HzKLrSw_TW88rmLF');
-const result=document.getElementById('result');
-(async()=>{const id=new URLSearchParams(location.search).get('id');if(!id){result.textContent='Invalid verification link.';return;}
+const db=window.supabase.createClient('https://ewyfxrvyrgbejbvgghhn.supabase.co','sb_publishable_GdGHEtifRl88cS-HzKLrSw_TW88rmLF');
+(async()=>{const id=new URLSearchParams(location.search).get('id');const status=document.getElementById('status');if(!id){status.className='error';status.textContent='رابط التحقق غير صحيح';return;}
 const {data,error}=await db.rpc('verify_ajeer_permit',{p_public_id:id});
-if(error||!data||!data.length){result.textContent='No permit record was found.';return;}
+if(error||!data||!data.length){status.className='error';status.textContent='لم يتم العثور على بيانات هذا التصريح';return;}
 const p=data[0],active=p.permit_status==='Active';
-result.className='';result.innerHTML='';
-const status=document.createElement('p');status.className='status'+(active?'':' expired');status.textContent=active?'Permit is Valid':'Permit Expired';result.append(status);
-const sections=[['Employee Details',[['Employee Name',p.employee_name]]],['Recruitment Company Details',[['Company Name',p.recruitment_company_name],['Company Number',p.recruitment_company_number]]],['Beneficiary Establishment Details',[['Company Name',p.beneficiary_establishment_name],['Company Number',p.beneficiary_establishment_number]]],['Permit Details',[['Start Date',p.declaration_start_date],['Expiry Date',p.permit_expiry_date]]]];
-for(const [heading,rows] of sections){const h=document.createElement('h3');h.textContent=heading;result.append(h);const table=document.createElement('table');for(const [label,value] of rows){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=label;b.textContent=value||'-';b.className='v';tr.append(a,b);table.append(tr);}result.append(table);}
+status.className='status'+(active?'':' expired');status.textContent=active?'التصريح ساري المفعول':'التصريح منتهي الصلاحية';
+['employee_name','recruitment_company_name','recruitment_company_number','beneficiary_establishment_name','beneficiary_establishment_number','declaration_start_date','permit_expiry_date'].forEach(k=>document.getElementById(k).textContent=p[k]||'-');
 })();
 </script></body></html>
