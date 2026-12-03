@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التحقق من التصريح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f4f5;color:#333;font-family:Cairo,sans-serif}.wrap{max-width:794px;margin:28px auto;padding:16px}.paper{background:white;padding:22px 26px;border:1px solid #ddd}.head{width:100%;display:block;margin-bottom:16px}h2{text-align:center;font-size:21px;margin:8px 0 18px}h3{font-size:15px;background:#eb8228;color:white;padding:7px 10px;margin:14px 0 0}table{width:100%;border-collapse:collapse;font-size:14px}td{border:1px solid #d6d6d6;padding:8px;width:50%}.v{color:#555b62;font-weight:500}.status{margin:0 0 14px;text-align:center;font-weight:700;color:#287b53}.expired{color:#b42318}.msg{text-align:center;color:#777;padding:30px}.foot{text-align:center;color:#777;font-size:12px;margin-top:24px}@media(max-width:600px){.wrap{padding:8px}.paper{padding:12px}table{font-size:12px}td{padding:6px}}</style></head>
+<body><main class="wrap"><article class="paper"><img class="head" src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt=""><h2>بيانات التحقق من التصريح</h2><div id="result" class="msg">جارٍ التحقق من بيانات التصريح...</div><div class="foot">تصريح أجير</div></article></main>
+<script>
+const db=window.supabase.createClient('https://ewyfxrvyrgbejbvgghhn.supabase.co','sb_publishable_GDgHEtifRl88cS-HzKLrSw_TW88rmLF');
+const result=document.getElementById('result');
+(async()=>{const id=new URLSearchParams(location.search).get('id');if(!id){result.textContent='رابط التحقق غير مكتمل';return;}
+const {data,error}=await db.rpc('verify_ajeer_permit',{p_public_id:id});
+if(error||!data||!data.length){result.textContent='لم يتم العثور على بيانات لهذا التصريح';return;}
+const p=data[0],active=p.permit_status==='Active';
+result.className='';result.innerHTML='';
+const status=document.createElement('p');status.className='status'+(active?'':' expired');status.textContent=active?'التصريح ساري':'التصريح منتهي';result.append(status);
+const sections=[['بيانات العامل',[['اسم العامل',p.employee_name]]],['بيانات منشأة الاستقدام',[['اسم المنشأة',p.recruitment_company_name],['رقم المنشأة',p.recruitment_company_number]]],['بيانات المنشأة المستفيدة',[['اسم المنشأة',p.beneficiary_establishment_name],['رقم المنشأة',p.beneficiary_establishment_number]]],['بيانات التصريح',[['تاريخ البداية',p.declaration_start_date],['تاريخ الانتهاء',p.permit_expiry_date]]]];
+for(const [heading,rows] of sections){const h=document.createElement('h3');h.textContent=heading;result.append(h);const table=document.createElement('table');for(const [label,value] of rows){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=label;b.textContent=value||'-';b.className='v';tr.append(a,b);table.append(tr);}result.append(table);}
+})();
+</script></body></html>
