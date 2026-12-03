@@ -460,7 +460,7 @@ body.authed #loginPanel{display:none}
     <img src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt="Ajeer Header" id="ajeerHeaderImg" crossorigin="anonymous">
     <div class="header-qr-overlay" id="headerQrOverlay" aria-label="Permit verification QR">
       <div id="headerQrCode"></div>
-      <div class="header-qr-number">TQ5454522</div>
+      <div class="header-qr-number" id="headerQrNumber"></div>
     </div>
   </div>
 
@@ -718,6 +718,9 @@ body.authed #loginPanel{display:none}
       if (error) throw error;
       const verifyUrl = new URL('verify.html', window.location.href);
       verifyUrl.searchParams.set('id', data.public_id);
+      // Create a stable, permit-specific reference from the unique database public_id.
+      const permitReference = 'TQ' + String(data.public_id).replace(/-/g, '').slice(0, 12).toUpperCase();
+      document.getElementById('headerQrNumber').textContent = permitReference;
       const headerQr = document.getElementById('headerQrCode');
       headerQr.innerHTML = '';
       new QRCode(headerQr, {
