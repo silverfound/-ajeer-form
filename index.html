@@ -1,44 +1,44 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تصريح أجير</title>
+<title>Ajeer Permit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f4f5;color:#333;font-family:Cairo,sans-serif}.shell{max-width:900px;margin:24px auto;padding:16px}.panel{background:#fff;border:1px solid #ddd;border-radius:8px;padding:22px;margin-bottom:18px}.panel h2{font-size:20px;margin:0 0 16px;color:#444}.auth{max-width:430px;margin:8vh auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:13px;color:#555;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #cfd2d5;border-radius:4px;padding:10px;font:500 14px Cairo,sans-serif;color:#555b62;background:#fff}.field textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:4px;padding:10px 20px;font:600 14px Cairo,sans-serif;cursor:pointer;background:#287b53;color:#fff}button.secondary{background:#666}button:disabled{opacity:.55;cursor:wait}.muted{color:#777;font-size:13px}.error{color:#b42318;margin-top:10px}.hidden{display:none!important}#qrWrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px;padding:14px;border:1px solid #ddd}#qrcode{background:white;padding:8px}a{color:#246b4a;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:#f3f4f5;color:#333;font-family:Arial,sans-serif}.shell{max-width:900px;margin:24px auto;padding:16px}.panel{background:#fff;border:1px solid #ddd;border-radius:8px;padding:22px;margin-bottom:18px}.panel h2{font-size:20px;margin:0 0 16px;color:#444}.auth{max-width:430px;margin:8vh auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:13px;color:#555;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #cfd2d5;border-radius:4px;padding:10px;font:500 14px Arial,sans-serif;color:#555b62;background:#fff}.field textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:4px;padding:10px 20px;font:600 14px Arial,sans-serif;cursor:pointer;background:#287b53;color:#fff}button.secondary{background:#666}button:disabled{opacity:.55;cursor:wait}.muted{color:#777;font-size:13px}.error{color:#b42318;margin-top:10px}.hidden{display:none!important}#qrWrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px;padding:14px;border:1px solid #ddd}#qrcode{background:white;padding:8px}a{color:#246b4a;overflow-wrap:anywhere}
 #ajeer-doc{max-width:794px;margin:22px auto 0;background:#fff;padding:22px 26px;box-shadow:0 1px 5px #00000012}#ajeer-doc .head{width:100%;display:block;margin:0 auto 15px}#ajeer-doc p{font-size:13px;line-height:1.9;margin:8px 0 14px}#ajeer-doc h3{font-size:15px;background:#eb8228;color:white;padding:7px 10px;margin:12px 0 0}table{width:100%;border-collapse:collapse;font-size:13px}td{border:1px solid #d6d6d6;padding:7px 9px;width:50%}.value{font-weight:500;color:#555b62}.doc-footer{margin:35px auto 0;text-align:center;font-size:11px;color:#666}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.shell{padding:10px}.panel{padding:15px}#ajeer-doc{padding:12px}#ajeer-doc p,table{font-size:11px}td{padding:5px}}
 @media print{body{background:#fff}.shell,.panel:not(#previewPanel){display:none!important}#previewPanel{border:0;padding:0;margin:0}#ajeer-doc{box-shadow:none;margin:0 auto;padding:10px 12px}.actions{display:none!important}}
 </style></head>
 <body><main class="shell">
-<section id="loginPanel" class="panel auth"><h2>تسجيل دخول المسؤول</h2><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"></div><div class="field" style="margin-top:12px"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"></div><div class="actions"><button id="loginBtn">دخول</button></div><div id="loginError" class="error"></div></section>
-<section id="adminPanel" class="panel hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>إدخال بيانات التصريح</h2><button class="secondary" id="logoutBtn">تسجيل الخروج</button></div>
+<section id="loginPanel" class="panel auth"><h2>Admin Login</h2><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username"></div><div class="field" style="margin-top:12px"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div><div class="actions"><button id="loginBtn">Log In</button></div><div id="loginError" class="error"></div></section>
+<section id="adminPanel" class="panel hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Enter Permit Details</h2><button class="secondary" id="logoutBtn">Log Out</button></div>
 <form id="permitForm"><div class="grid">
-<div class="field"><label>اسم العامل</label><input name="employee_name" required value=""></div>
-<div class="field"><label>المهنة</label><input name="occupation"></div>
-<div class="field"><label>رقم الإقامة</label><input name="iqama_number"></div>
-<div class="field"><label>الجنسية</label><input name="nationality"></div>
-<div class="field full"><label>اسم منشأة الاستقدام</label><input name="recruitment_company_name"></div>
-<div class="field"><label>رقم المنشأة</label><input name="recruitment_company_number"></div>
-<div class="field full"><label>اسم المنشأة المستفيدة</label><input name="beneficiary_establishment_name"></div>
-<div class="field"><label>رقم المنشأة المستفيدة</label><input name="beneficiary_establishment_number"></div>
-<div class="field"><label>نوع التصريح</label><input name="permit_type" value="تعاقد أجير"></div>
-<div class="field"><label>تاريخ بداية التصريح</label><input name="declaration_start_date" type="date"></div>
-<div class="field"><label>تاريخ انتهاء التصريح</label><input name="permit_expiry_date" type="date"></div>
-<div class="field full"><label>مواقع العمل</label><textarea name="work_locations"></textarea></div>
-<div class="field full"><label>تفاصيل الإقرار</label><textarea name="declaration_details"></textarea></div>
-</div><div class="actions"><button id="saveBtn" type="submit">حفظ التصريح وإنشاء QR</button></div><div id="saveError" class="error"></div></form>
-<div id="qrWrap" class="hidden"><div id="qrcode"></div><div><strong>تم حفظ التصريح</strong><p class="muted">رابط التحقق الخاص بهذا التصريح:</p><a id="verifyLink" target="_blank" rel="noopener"></a><div class="actions"><button type="button" class="secondary" id="printBtn">طباعة التصريح</button></div></div></div>
+<div class="field"><label>Employee Name</label><input name="employee_name" required value=""></div>
+<div class="field"><label>Occupation</label><input name="occupation"></div>
+<div class="field"><label>Iqama Number</label><input name="iqama_number"></div>
+<div class="field"><label>Nationality</label><input name="nationality"></div>
+<div class="field full"><label>Recruitment Company Name</label><input name="recruitment_company_name"></div>
+<div class="field"><label>Company Number</label><input name="recruitment_company_number"></div>
+<div class="field full"><label>Beneficiary Establishment Name</label><input name="beneficiary_establishment_name"></div>
+<div class="field"><label>Beneficiary Establishment Number</label><input name="beneficiary_establishment_number"></div>
+<div class="field"><label>Permit Type</label><input name="permit_type" value="Ajeer Contract"></div>
+<div class="field"><label>Permit Start Date</label><input name="declaration_start_date" type="date"></div>
+<div class="field"><label>Permit Expiry Date</label><input name="permit_expiry_date" type="date"></div>
+<div class="field full"><label>Work Locations</label><textarea name="work_locations"></textarea></div>
+<div class="field full"><label>Declaration Details</label><textarea name="declaration_details"></textarea></div>
+</div><div class="actions"><button id="saveBtn" type="submit">Save Permit & Generate QR</button></div><div id="saveError" class="error"></div></form>
+<div id="qrWrap" class="hidden"><div id="qrcode"></div><div><strong>Permit Saved Successfully</strong><p class="muted">Verification link for this permit:</p><a id="verifyLink" target="_blank" rel="noopener"></a><div class="actions"><button type="button" class="secondary" id="printBtn">Print Permit</button></div></div></div>
 </section>
-<section id="previewPanel" class="panel hidden"><div id="ajeer-doc"><img class="head" src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt=""><p>بناءً على البيانات المدخلة، يتم إصدار بيانات التصريح الموضحة أدناه.</p>
-<h3>بيانات العامل</h3><table><tr><td>اسم العامل</td><td class="value" data-k="employee_name"></td></tr><tr><td>المهنة</td><td class="value" data-k="occupation"></td></tr><tr><td>رقم الإقامة</td><td class="value" data-k="iqama_number"></td></tr><tr><td>الجنسية</td><td class="value" data-k="nationality"></td></tr></table>
-<h3>بيانات منشأة الاستقدام</h3><table><tr><td>اسم المنشأة</td><td class="value" data-k="recruitment_company_name"></td></tr><tr><td>رقم المنشأة</td><td class="value" data-k="recruitment_company_number"></td></tr></table>
-<h3>بيانات المنشأة المستفيدة</h3><table><tr><td>اسم المنشأة</td><td class="value" data-k="beneficiary_establishment_name"></td></tr><tr><td>رقم المنشأة</td><td class="value" data-k="beneficiary_establishment_number"></td></tr></table>
-<h3>بيانات التصريح</h3><table><tr><td>نوع التصريح</td><td class="value" data-k="permit_type"></td></tr><tr><td>تاريخ البداية</td><td class="value" data-k="declaration_start_date"></td></tr><tr><td>تاريخ الانتهاء</td><td class="value" data-k="permit_expiry_date"></td></tr><tr><td>مواقع العمل</td><td class="value" data-k="work_locations"></td></tr></table>
-<h3>الإقرار</h3><p class="value" data-k="declaration_details"></p><div class="doc-footer">تصريح أجير</div></div></section>
+<section id="previewPanel" class="panel hidden"><div id="ajeer-doc"><img class="head" src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt=""><p>The permit details are shown below based on the information entered.</p>
+<h3>Employee Details</h3><table><tr><td>Employee Name</td><td class="value" data-k="employee_name"></td></tr><tr><td>Occupation</td><td class="value" data-k="occupation"></td></tr><tr><td>Iqama Number</td><td class="value" data-k="iqama_number"></td></tr><tr><td>Nationality</td><td class="value" data-k="nationality"></td></tr></table>
+<h3>Recruitment Company Details</h3><table><tr><td>Company Name</td><td class="value" data-k="recruitment_company_name"></td></tr><tr><td>Company Number</td><td class="value" data-k="recruitment_company_number"></td></tr></table>
+<h3>Beneficiary Establishment Details</h3><table><tr><td>Company Name</td><td class="value" data-k="beneficiary_establishment_name"></td></tr><tr><td>Company Number</td><td class="value" data-k="beneficiary_establishment_number"></td></tr></table>
+<h3>Permit Details</h3><table><tr><td>Permit Type</td><td class="value" data-k="permit_type"></td></tr><tr><td>Start Date</td><td class="value" data-k="declaration_start_date"></td></tr><tr><td>Expiry Date</td><td class="value" data-k="permit_expiry_date"></td></tr><tr><td>Work Locations</td><td class="value" data-k="work_locations"></td></tr></table>
+<h3>Declaration</h3><p class="value" data-k="declaration_details"></p><div class="doc-footer">Ajeer Permit</div></div></section>
 </main>
 <script>
 const SUPABASE_URL='https://ewyfxrvyrgbejbvgghhn.supabase.co';
@@ -48,10 +48,10 @@ const $=id=>document.getElementById(id);
 function showAdmin(){ $('loginPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden'); }
 async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session)showAdmin();}
 checkSession();
-$('loginBtn').onclick=async()=>{ $('loginError').textContent='';const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginError').textContent='بيانات الدخول غير صحيحة';return;}showAdmin();};
+$('loginBtn').onclick=async()=>{ $('loginError').textContent='';const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginError').textContent='Incorrect email or password.';return;}showAdmin();};
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
 $('permitForm').onsubmit=async e=>{e.preventDefault();$('saveError').textContent='';$('saveBtn').disabled=true;
-try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('يرجى تسجيل الدخول مرة أخرى');
+try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Please log in again.');
 const fd=new FormData(e.currentTarget),record={};for(const [k,v] of fd.entries())record[k]=String(v).trim()||null;
 record.employee_name=String(fd.get('employee_name')).trim();
 const {data,error}=await db.from('ajeer_permits').insert(record).select('public_id').single();if(error)throw error;
@@ -60,7 +60,7 @@ $('qrcode').innerHTML='';new QRCode($('qrcode'),{text:link,width:176,height:176}
 $('verifyLink').href=link;$('verifyLink').textContent=link;$('qrWrap').classList.remove('hidden');
 document.querySelectorAll('[data-k]').forEach(el=>{el.textContent=record[el.dataset.k]||'-';});
 $('previewPanel').classList.remove('hidden');$('previewPanel').scrollIntoView({behavior:'smooth'});
-}catch(err){$('saveError').textContent=err.message||'تعذر حفظ التصريح';}finally{$('saveBtn').disabled=false;}
+}catch(err){$('saveError').textContent=err.message||'Unable to save the permit.';}finally{$('saveBtn').disabled=false;}
 };
 $('printBtn').onclick=()=>window.print();
 </script></body></html>
