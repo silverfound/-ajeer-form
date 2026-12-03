@@ -81,6 +81,21 @@ body {
   background: #ffffff;
 }
 
+.header-qr-number {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5%;
+  color: #26292e;
+  font-family: Arial, sans-serif;
+  font-size: clamp(7px, 1.15vw, 11px);
+  line-height: 1;
+  font-weight: 400;
+  text-align: center;
+  direction: ltr;
+  white-space: nowrap;
+}
+
 .header-qr-overlay #headerQrCode canvas,
 .header-qr-overlay #headerQrCode img {
   display: block;
@@ -445,6 +460,7 @@ body.authed #loginPanel{display:none}
     <img src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt="Ajeer Header" id="ajeerHeaderImg" crossorigin="anonymous">
     <div class="header-qr-overlay" id="headerQrOverlay" aria-label="Permit verification QR">
       <div id="headerQrCode"></div>
+      <div class="header-qr-number">TQ5454522</div>
     </div>
   </div>
 
