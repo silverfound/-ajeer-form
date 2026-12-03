@@ -1,66 +1,477 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ajeer Permit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصريح أجير</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f4f5;color:#333;font-family:Arial,sans-serif}.shell{max-width:900px;margin:24px auto;padding:16px}.panel{background:#fff;border:1px solid #ddd;border-radius:8px;padding:22px;margin-bottom:18px}.panel h2{font-size:20px;margin:0 0 16px;color:#444}.auth{max-width:430px;margin:8vh auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:13px;color:#555;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #cfd2d5;border-radius:4px;padding:10px;font:500 14px Arial,sans-serif;color:#555b62;background:#fff}.field textarea{min-height:76px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:4px;padding:10px 20px;font:600 14px Arial,sans-serif;cursor:pointer;background:#287b53;color:#fff}button.secondary{background:#666}button:disabled{opacity:.55;cursor:wait}.muted{color:#777;font-size:13px}.error{color:#b42318;margin-top:10px}.hidden{display:none!important}#qrWrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px;padding:14px;border:1px solid #ddd}#qrcode{background:white;padding:8px}a{color:#246b4a;overflow-wrap:anywhere}
-#ajeer-doc{max-width:794px;margin:22px auto 0;background:#fff;padding:22px 26px;box-shadow:0 1px 5px #00000012}#ajeer-doc .head{width:100%;display:block;margin:0 auto 15px}#ajeer-doc p{font-size:13px;line-height:1.9;margin:8px 0 14px}#ajeer-doc h3{font-size:15px;background:#eb8228;color:white;padding:7px 10px;margin:12px 0 0}table{width:100%;border-collapse:collapse;font-size:13px}td{border:1px solid #d6d6d6;padding:7px 9px;width:50%}.value{font-weight:500;color:#555b62}.doc-footer{margin:35px auto 0;text-align:center;font-size:11px;color:#666}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.shell{padding:10px}.panel{padding:15px}#ajeer-doc{padding:12px}#ajeer-doc p,table{font-size:11px}td{padding:5px}}
-@media print{body{background:#fff}.shell,.panel:not(#previewPanel){display:none!important}#previewPanel{border:0;padding:0;margin:0}#ajeer-doc{box-shadow:none;margin:0 auto;padding:10px 12px}.actions{display:none!important}}
-</style></head>
-<body><main class="shell">
-<section id="loginPanel" class="panel auth"><h2>Admin Login</h2><div class="field"><label>Email Address</label><input id="email" type="email" autocomplete="username"></div><div class="field" style="margin-top:12px"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div><div class="actions"><button id="loginBtn">Log In</button></div><div id="loginError" class="error"></div></section>
-<section id="adminPanel" class="panel hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2>Enter Permit Details</h2><button class="secondary" id="logoutBtn">Log Out</button></div>
-<form id="permitForm"><div class="grid">
-<div class="field"><label>Employee Name</label><input name="employee_name" required value=""></div>
-<div class="field"><label>Occupation</label><input name="occupation"></div>
-<div class="field"><label>Iqama Number</label><input name="iqama_number"></div>
-<div class="field"><label>Nationality</label><input name="nationality"></div>
-<div class="field full"><label>Recruitment Company Name</label><input name="recruitment_company_name"></div>
-<div class="field"><label>Company Number</label><input name="recruitment_company_number"></div>
-<div class="field full"><label>Beneficiary Establishment Name</label><input name="beneficiary_establishment_name"></div>
-<div class="field"><label>Beneficiary Establishment Number</label><input name="beneficiary_establishment_number"></div>
-<div class="field"><label>Permit Type</label><input name="permit_type" value="Ajeer Contract"></div>
-<div class="field"><label>Permit Start Date</label><input name="declaration_start_date" type="date"></div>
-<div class="field"><label>Permit Expiry Date</label><input name="permit_expiry_date" type="date"></div>
-<div class="field full"><label>Work Locations</label><textarea name="work_locations"></textarea></div>
-<div class="field full"><label>Declaration Details</label><textarea name="declaration_details"></textarea></div>
-</div><div class="actions"><button id="saveBtn" type="submit">Save Permit & Generate QR</button></div><div id="saveError" class="error"></div></form>
-<div id="qrWrap" class="hidden"><div id="qrcode"></div><div><strong>Permit Saved Successfully</strong><p class="muted">Verification link for this permit:</p><a id="verifyLink" target="_blank" rel="noopener"></a><div class="actions"><button type="button" class="secondary" id="printBtn">Print Permit</button></div></div></div>
-</section>
-<section id="previewPanel" class="panel hidden"><div id="ajeer-doc"><img class="head" src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt=""><p>The permit details are shown below based on the information entered.</p>
-<h3>Employee Details</h3><table><tr><td>Employee Name</td><td class="value" data-k="employee_name"></td></tr><tr><td>Occupation</td><td class="value" data-k="occupation"></td></tr><tr><td>Iqama Number</td><td class="value" data-k="iqama_number"></td></tr><tr><td>Nationality</td><td class="value" data-k="nationality"></td></tr></table>
-<h3>Recruitment Company Details</h3><table><tr><td>Company Name</td><td class="value" data-k="recruitment_company_name"></td></tr><tr><td>Company Number</td><td class="value" data-k="recruitment_company_number"></td></tr></table>
-<h3>Beneficiary Establishment Details</h3><table><tr><td>Company Name</td><td class="value" data-k="beneficiary_establishment_name"></td></tr><tr><td>Company Number</td><td class="value" data-k="beneficiary_establishment_number"></td></tr></table>
-<h3>Permit Details</h3><table><tr><td>Permit Type</td><td class="value" data-k="permit_type"></td></tr><tr><td>Start Date</td><td class="value" data-k="declaration_start_date"></td></tr><tr><td>Expiry Date</td><td class="value" data-k="permit_expiry_date"></td></tr><tr><td>Work Locations</td><td class="value" data-k="work_locations"></td></tr></table>
-<h3>Declaration</h3><p class="value" data-k="declaration_details"></p><div class="doc-footer">Ajeer Permit</div></div></section>
-</main>
+:root {
+  --text-color: #26292e;
+  --muted-color: #3d424a;
+  --border-color: #d7e0e5;
+  --header-bg: #edf2f4;
+  --label-bg: #edf2f4;
+  --value-bg: #ffffff;
+  --bg: #e9ecef;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 8px;
+  background: var(--bg);
+  font-family: 'Noto Sans Arabic', 'Cairo', Tahoma, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  color: var(--text-color);
+}
+
+.document {
+  background: #ffffff;
+  width: 100%;
+  max-width: 794px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+}
+
+@media (min-width: 600px) {
+  .document { padding: 22px 28px; }
+}
+
+/* --- HEADER IMAGE SECTION (Aligned with 88% table) --- */
+.header-image-container {
+  width: 88%;
+  margin: 0 auto 12px auto;
+  padding: 0;
+  display: block;
+  line-height: 0;
+}
+
+.header-image-container img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- INTRO TEXT (Aligned with 88% table) --- */
+.intro-text {
+  width: 88%;
+  margin: 0 auto 14px auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: right;
+  color: var(--text-color);
+}
+
+/* --- TABLE SECTION --- */
+.data-table {
+  width: 88%;
+  margin-left: auto;
+  margin-right: auto;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 11.5px;
+  table-layout: fixed;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border-color);
+  padding: 4px 7px;
+  text-align: right;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.data-table th {
+  background-color: var(--header-bg);
+  text-align: center;
+  font-weight: 700;
+  padding: 4px 7px;
+  color: var(--text-color);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.data-table td {
+  background-color: var(--value-bg);
+}
+
+.data-table td.label-cell {
+  color: var(--muted-color);
+  font-weight: 600;
+  background-color: var(--label-bg) !important;
+  width: 24%;
+  line-height: 1.25;
+}
+
+/* Editable Inputs inside Table */
+.table-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #555b62;
+  outline: none;
+  padding: 0;
+  line-height: 1.25;
+}
+
+.table-input:focus {
+  background: rgba(255, 254, 240, 0.9);
+}
+
+/* English text / Numbers ko left align kiya original jaisa */
+.table-input.ltr {
+  direction: ltr;
+  text-align: left;
+  font-family: 'Cairo', 'Noto Sans Arabic', Arial, sans-serif;
+}
+
+/* --- DECLARATIONS SECTION (Aligned with 88% table) --- */
+.declarations-title {
+  width: 88%;
+  margin: 14px auto 8px auto;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-color);
+}
+
+.declarations-text {
+  width: 88%;
+  margin: 0 auto 6px auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: right;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.declarations-list {
+  width: 88%;
+  margin: 0 auto;
+  padding-right: 18px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  text-align: right;
+  color: var(--text-color);
+}
+
+.declarations-list li {
+  margin-bottom: 4px;
+}
+
+/* --- FOOTER SECTION (Aligned with 88% table) --- */
+.footer {
+  width: 88%;
+  margin: 114.6px auto 0 auto;
+  padding-top: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted-color);
+  line-height: 1.55;
+}
+
+/* --- BUTTONS --- */
+.actions {
+  margin-top: 18px;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-download { background: #007a3d; color: #ffffff; }
+.btn-print { background: #ffffff; color: #333333; border: 1px solid #cccccc; }
+
+/* --- PRINT & PDF SETTINGS --- */
+@page {
+  size: A4 portrait;
+  margin: 6mm;
+}
+
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    width: 100% !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    font-family: 'Noto Sans Arabic', 'Cairo', Tahoma, Arial, sans-serif !important;
+  }
+
+  .document {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .header-image-container {
+    width: 88% !important;
+    max-width: 88% !important;
+    margin: 0 auto 12px auto !important;
+    padding: 0 !important;
+  }
+
+  .header-image-container img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .intro-text {
+    width: 88% !important;
+    margin: 0 auto 14px auto !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    text-align: right !important;
+    color: #26292e !important;
+  }
+
+  .data-table {
+    width: 88% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    font-size: 12px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .data-table th,
+  .data-table td {
+    border-color: #d7e0e5 !important;
+    padding: 4px 7px !important;
+  }
+
+  .data-table th {
+    background-color: #edf2f4 !important;
+    color: #26292e !important;
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  .data-table td {
+    background-color: #ffffff !important;
+  }
+
+  .data-table td.label-cell {
+    background-color: #edf2f4 !important;
+    color: #3d424a !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+  }
+
+  .table-input {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #555b62 !important;
+    border: none !important;
+    background: transparent !important;
+    line-height: 1.25 !important;
+  }
+
+  .declarations-title {
+    width: 88% !important;
+    margin: 14px auto 8px auto !important;
+    font-size: 15px !important;
+    color: #26292e !important;
+  }
+
+  .declarations-text {
+    width: 88% !important;
+    margin: 0 auto 6px auto !important;
+    font-size: 13px !important;
+    color: #26292e !important;
+    text-align: right !important;
+  }
+
+  .declarations-list {
+    width: 88% !important;
+    margin: 0 auto !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    color: #26292e !important;
+    text-align: right !important;
+  }
+
+  .footer {
+    width: 88% !important;
+    margin: 114.6px auto 0 auto !important;
+    font-size: 11px !important;
+    color: #3d424a !important;
+  }
+
+  .actions { display: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="document" id="ajeer-doc">
+
+  <!-- HEADER IMAGE SECTION -->
+  <div class="header-image-container">
+    <img src="https://raw.githubusercontent.com/silverfound/-ajeer-form/refs/heads/main/ajeer-header.jpg" alt="Ajeer Header" id="ajeerHeaderImg" crossorigin="anonymous">
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro-text">
+    نشكركم أنه تم التعاقد من قبلنا كجهة مقدمة للخدمة مع الجهة المستفيدة من الخدمة حسب المعلومات المبينة أدناه، وذلك تم تسجيل معلومات العقد لتكون بحوزة العامل لإثبات عدم مخالفته لنظام العمل ولتقديمها إلى من يهمه الأمر من الجهات المختصة عند طلبها للتحقق من صحة تواجده في مكان تقديم الخدمة
+  </div>
+
+  <!-- TABLE DATA -->
+  <table class="data-table">
+    <!-- WORKER DATA -->
+    <tr>
+      <th colspan="4">بيانات العامل</th>
+    </tr>
+    <tr>
+      <td class="label-cell">اسم العامل</td>
+      <td><input type="text" class="table-input ltr" value="MD SOBUJ MIA"></td>
+      <td class="label-cell">المهنة</td>
+      <td><input type="text" class="table-input" value="عامل تحميل وتنزيل"></td>
+    </tr>
+    <tr>
+      <td class="label-cell">رقم الهوية / الإقامة</td>
+      <td><input type="text" class="table-input ltr" value="2628325488"></td>
+      <td class="label-cell">الجنسية</td>
+      <td><input type="text" class="table-input" value="بنجلاديش"></td>
+    </tr>
+
+    <!-- SERVICE PROVIDER DATA -->
+    <tr>
+      <th colspan="4">بيانات مقدم الخدمة</th>
+    </tr>
+    <tr>
+      <td class="label-cell">المنشأة المقدمة للخدمة</td>
+      <td><input type="text" class="table-input" value="مصنع ناصر سعيد العامري لتشكيل المعادن"></td>
+      <td class="label-cell">رقم المنشأة في وزارة الموارد البشرية والتنمية الاجتماعية</td>
+      <td><input type="text" class="table-input ltr" value="5-8741657"></td>
+    </tr>
+
+    <!-- BENEFICIARY DATA -->
+    <tr>
+      <th colspan="4">بيانات المستفيد من الخدمة</th>
+    </tr>
+    <tr>
+      <td class="label-cell">المنشأة المستفيدة من الخدمة</td>
+      <td><input type="text" class="table-input" value="شركة ارجوان الخير للمقاولات"></td>
+      <td class="label-cell">رقم المنشأة في وزارة الموارد البشرية والتنمية الاجتماعية</td>
+      <td><input type="text" class="table-input ltr" value="7035410286"></td>
+    </tr>
+
+    <!-- PERMIT DATA -->
+    <tr>
+      <th colspan="4">بيانات التصريح</th>
+    </tr>
+    <tr>
+      <td class="label-cell">نبذة عن التعاقد</td>
+      <td colspan="3"><input type="text" class="table-input" value="تعاقد أجير"></td>
+    </tr>
+    <tr>
+      <td class="label-cell">تاريخ بداية التصريح</td>
+      <td><input type="text" class="table-input ltr" value="2026-11-28"></td>
+      <td class="label-cell">تاريخ نهاية التصريح</td>
+      <td><input type="text" class="table-input ltr" value="2027-05-27"></td>
+    </tr>
+    <tr>
+      <td class="label-cell">مواقع العمل</td>
+      <td colspan="3"><input type="text" class="table-input" value=""></td>
+    </tr>
+  </table>
+
+  <!-- DECLARATIONS -->
+  <div class="declarations-title">إقرارات</div>
+  <div class="declarations-text">
+    أقر أنا المنشأة المقدمة للخدمة والموضحة بياناتي أعلاه وأتعهد بـ:
+  </div>
+  <ul class="declarations-list">
+    <li>إن العامل حاصل هذا التصريح بحمله له يقر ويتعهد بأن البيانات المدونة فيه صحيحة على مسؤوليته الشخصية، وأنه يعمل لدى المنشأة ولحسابها، بموجب رخصة إقامة سارية المفعول، وأتحمل أي تبعات قانونية أو غرامات تترتب على خلاف المذكور أعلاه.</li>
+    <li>الالتزام والتقيد بأنظمة العمل والعمال وأي أنظمة ولوائح وقرارات أخرى ذات علاقة.</li>
+    <li>أن الموقع الإلكتروني الخاص بأجير أو القائمين عليه عبارة عن وسيط إلكتروني ما بين الباحثين عن العمل وأصحاب الأعمال فقط وبدون أي التزام قانوني أو غيره على القائمين على موقع أجير.</li>
+    <li>أي تعديل أو كشط في هذا التصريح يجعله لاغياً.</li>
+  </ul>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    للتحقق من صحة هذا التصريح وسريان مفعوله بإمكانك زيارة موقع أجير (https://ajeer.com.sa)<br>
+    * خدمة معتمدة من وزارة الموارد البشرية والتنمية الاجتماعية *
+  </div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="actions">
+  <button class="btn-download" id="downloadBtn">⬇ Download PDF</button>
+  <button class="btn-print" onclick="window.print()">🖨 Print</button>
+</div>
+
 <script>
-const SUPABASE_URL='https://ewyfxrvyrgbejbvgghhn.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_GDgHEtifRl88cS-HzKLrSw_TW88rmLF';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const $=id=>document.getElementById(id);
-function showAdmin(){ $('loginPanel').classList.add('hidden');$('adminPanel').classList.remove('hidden'); }
-async function checkSession(){const {data:{session}}=await db.auth.getSession();if(session)showAdmin();}
-checkSession();
-$('loginBtn').onclick=async()=>{ $('loginError').textContent='';const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginError').textContent='Incorrect email or password.';return;}showAdmin();};
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload();};
-$('permitForm').onsubmit=async e=>{e.preventDefault();$('saveError').textContent='';$('saveBtn').disabled=true;
-try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Please log in again.');
-const fd=new FormData(e.currentTarget),record={};for(const [k,v] of fd.entries())record[k]=String(v).trim()||null;
-record.employee_name=String(fd.get('employee_name')).trim();
-const {data,error}=await db.from('ajeer_permits').insert(record).select('public_id').single();if(error)throw error;
-const link=location.origin+'/verify.html?id='+encodeURIComponent(data.public_id);
-$('qrcode').innerHTML='';new QRCode($('qrcode'),{text:link,width:176,height:176});
-$('verifyLink').href=link;$('verifyLink').textContent=link;$('qrWrap').classList.remove('hidden');
-document.querySelectorAll('[data-k]').forEach(el=>{el.textContent=record[el.dataset.k]||'-';});
-$('previewPanel').classList.remove('hidden');$('previewPanel').scrollIntoView({behavior:'smooth'});
-}catch(err){$('saveError').textContent=err.message||'Unable to save the permit.';}finally{$('saveBtn').disabled=false;}
-};
-$('printBtn').onclick=()=>window.print();
-</script></body></html>
+  document.getElementById('downloadBtn').addEventListener('click', async () => {
+    const button = document.getElementById('downloadBtn');
+    const element = document.getElementById('ajeer-doc');
+
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Preparing PDF...';
+
+    try {
+      await html2pdf().set({
+        margin: [6, 6, 6, 6],
+        filename: 'Ajeer_Permit.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 794 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(element).save();
+    } catch (error) {
+      alert('PDF بنانے میں مسئلہ پیش آیا۔ دوبارہ کوشش کریں۔');
+      console.error(error);
+    } finally {
+      button.disabled = false;
+      button.textContent = '⬇ Download PDF';
+    }
+  });
+</script>
+
+</body>
+</html>
