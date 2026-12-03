@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root {
@@ -339,10 +341,44 @@ button {
 
   .actions { display: none !important; }
 }
+
+/* Admin access and QR controls */
+#loginPanel{width:min(440px,calc(100% - 24px));margin:34px auto;background:#fff;padding:24px;border-radius:8px;box-shadow:0 2px 14px rgba(0,0,0,.1);direction:ltr;text-align:left;font-family:Arial,sans-serif}
+#loginPanel h2{margin:0 0 8px;color:#26292e;font-size:22px}
+#loginPanel p{color:#626a72;font-size:14px;line-height:1.5}
+#loginPanel input{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #cfd7dc;border-radius:5px;font:14px Arial}
+#loginPanel button,#savePermitBtn,#logoutBtn{background:#007a3d;color:#fff}
+#loginError{color:#b42318;font-size:13px;min-height:18px}
+#adminBar{width:min(794px,100%);display:none;justify-content:space-between;align-items:center;margin:10px auto;direction:ltr;font:13px Arial;color:#444}
+#adminBar button{padding:7px 12px;font-size:12px}
+#savePermitBtn{background:#007a3d;color:#fff}
+#qrPanel{display:none;width:min(794px,100%);background:#fff;margin:16px auto;padding:18px;text-align:center;border:1px solid #d7e0e5;border-radius:6px;direction:ltr}
+#qrPanel h3{margin:0 0 10px;color:#26292e}
+#qrCode{display:flex;justify-content:center;margin:14px auto}
+#qrLink{display:block;overflow-wrap:anywhere;font:13px Arial;color:#176b45}
+#saveMessage{font:13px Arial;color:#287b53;margin-top:8px}
+body:not(.authed) .document,body:not(.authed) .actions,body:not(.authed) #adminBar,body:not(.authed) #qrPanel{display:none}
+body.authed #loginPanel{display:none}
+@media print{#adminBar,#qrPanel{display:none!important}}
+
 </style>
 </head>
 
 <body>
+
+<section id="loginPanel">
+  <h2>Admin Login</h2>
+  <p>Sign in with your authorized administrator email and password.</p>
+  <form id="loginForm">
+    <label for="adminEmail">Email address</label>
+    <input id="adminEmail" type="email" autocomplete="username" required placeholder="Email address">
+    <label for="adminPassword">Password</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Password">
+    <button type="submit">Sign in</button>
+    <div id="loginError" role="alert"></div>
+  </form>
+</section>
+<div id="adminBar"><span id="adminIdentity"></span><button id="logoutBtn" type="button">Sign out</button></div>
 
 <div class="document" id="ajeer-doc">
 
@@ -441,7 +477,14 @@ button {
 <div class="actions">
   <button class="btn-download" id="downloadBtn">⬇ Download PDF</button>
   <button class="btn-print" onclick="window.print()">🖨 Print</button>
+  <button id="savePermitBtn" type="button">حفظ التصريح وإنشاء QR</button>
 </div>
+<section id="qrPanel">
+  <h3>QR Verification</h3>
+  <p id="saveMessage">Permit saved successfully.</p>
+  <div id="qrCode"></div>
+  <a id="qrLink" target="_blank" rel="noopener"></a>
+</section>
 
 <script>
   document.getElementById('downloadBtn').addEventListener('click', async () => {
@@ -471,6 +514,118 @@ button {
       button.textContent = '⬇ Download PDF';
     }
   });
+</script>
+
+
+<script>
+(() => {
+  const SUPABASE_URL = 'https://ewyfxrvyrgbejbvgghhn.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_GdGHEtifRl88cS-HzKLrSw_TW88rmLF';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const loginPanel = document.getElementById('loginPanel');
+  const loginForm = document.getElementById('loginForm');
+  const loginError = document.getElementById('loginError');
+  const inputs = Array.from(document.querySelectorAll('.table-input'));
+  const fieldOrder = [
+    'employee_name','occupation','iqama_number','nationality',
+    'recruitment_company_name','recruitment_company_number',
+    'beneficiary_establishment_name','beneficiary_establishment_number',
+    'permit_type','declaration_start_date','permit_expiry_date','work_locations'
+  ];
+
+  function setSignedIn(user) {
+    document.body.classList.add('authed');
+    document.getElementById('adminIdentity').textContent = user.email || 'Administrator';
+    document.getElementById('adminBar').style.display = 'flex';
+  }
+  async function checkAdmin(user) {
+    const { data, error } = await db.from('ajeer_admins').select('email').eq('email', user.email).maybeSingle();
+    if (error || !data) {
+      await db.auth.signOut();
+      throw new Error('This account is not authorized to access the admin panel.');
+    }
+    setSignedIn(user);
+  }
+
+  loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    loginError.textContent = '';
+    const button = loginForm.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Signing in...';
+    try {
+      const { data, error } = await db.auth.signInWithPassword({
+        email: document.getElementById('adminEmail').value.trim(),
+        password: document.getElementById('adminPassword').value
+      });
+      if (error) throw new Error('Username or password is incorrect.');
+      await checkAdmin(data.user);
+    } catch (error) {
+      loginError.textContent = error.message || 'Unable to sign in. Please try again.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Sign in';
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    await db.auth.signOut();
+    document.body.classList.remove('authed');
+    document.getElementById('adminBar').style.display = 'none';
+    document.getElementById('qrPanel').style.display = 'none';
+  });
+
+  db.auth.getSession().then(async ({ data }) => {
+    if (data.session?.user) {
+      try { await checkAdmin(data.session.user); } catch (error) { loginError.textContent = error.message; }
+    }
+  });
+
+  document.getElementById('savePermitBtn').addEventListener('click', async () => {
+    const button = document.getElementById('savePermitBtn');
+    const message = document.getElementById('saveMessage');
+    const values = {};
+    fieldOrder.forEach((field, index) => values[field] = (inputs[index]?.value || '').trim());
+    if (!values.employee_name) {
+      alert('يرجى إدخال اسم العامل');
+      return;
+    }
+    if (!values.declaration_start_date || !values.permit_expiry_date) {
+      alert('يرجى إدخال تاريخ بداية ونهاية التصريح');
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'جارٍ الحفظ...';
+    try {
+      const declarations = Array.from(document.querySelectorAll('.declarations-list li')).map(li => li.textContent.trim()).join('\n');
+      const { data, error } = await db.from('ajeer_permits').insert({
+        ...values,
+        declaration_details: declarations
+      }).select('public_id').single();
+      if (error) throw error;
+      const verifyUrl = new URL('verify.html', window.location.href);
+      verifyUrl.searchParams.set('id', data.public_id);
+      document.getElementById('qrCode').innerHTML = '';
+      new QRCode(document.getElementById('qrCode'), {
+        text: verifyUrl.toString(), width: 190, height: 190,
+        colorDark: '#1f2933', colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      const link = document.getElementById('qrLink');
+      link.href = verifyUrl.toString();
+      link.textContent = verifyUrl.toString();
+      message.textContent = 'تم حفظ التصريح وإنشاء رمز QR بنجاح';
+      document.getElementById('qrPanel').style.display = 'block';
+      document.getElementById('qrPanel').scrollIntoView({behavior:'smooth',block:'center'});
+    } catch (error) {
+      console.error(error);
+      alert('تعذر حفظ التصريح. تحقق من الاتصال والصلاحيات ثم حاول مرة أخرى.');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'حفظ التصريح وإنشاء QR';
+    }
+  });
+})();
 </script>
 
 </body>
